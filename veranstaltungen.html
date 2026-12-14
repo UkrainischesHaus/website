@@ -54,89 +54,410 @@
 
   <hr style="height:2px; border:0; margin:0; background:var(--color-divider);">
 
- <!-- Event Report Card: Zweites Leben für Dinge -->
-  <article id="zweites-leben" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden; margin: 40px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.06);">
-    <img src="assets/zweites-leben-fuer-dinge-website-16x9.png" alt="Zweites Leben für Dinge – Rückblick" style="width: 100%; height: auto; display: block; aspect-ratio: 16/9; object-fit: cover;">
-    
-    <div style="padding: 28px 24px;">
-      <div style="display: inline-block; background: #e0f2fe; color: #0369a1; font-weight: 600; font-size: 13px; padding: 4px 12px; border-radius: 20px; margin-bottom: 12px;">
-        Abgeschlossenes Projekt
+  <style>
+  .uhku-event-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    overflow: hidden;
+    margin: 40px 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  }
+  .uhku-event-cover {
+    width: 100%;
+    height: auto;
+    display: block;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .uhku-event-body {
+    padding: 28px 24px;
+  }
+  .uhku-event-badge {
+    display: inline-block;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+  .uhku-event-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1a202c;
+    margin: 0 0 12px;
+    line-height: 1.3;
+  }
+  .uhku-event-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 14px;
+    color: #4a5568;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #edf2f7;
+    padding-bottom: 16px;
+  }
+  .uhku-event-text {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #2d3748;
+    margin: 0 0 14px;
+  }
+  .uhku-gallery-wrap {
+    margin: 40px 0;
+  }
+  .uhku-gallery-heading {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a202c;
+    margin: 0 0 20px;
+    text-align: center;
+  }
+  .uhku-gallery-strip {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 16px 4px 24px 4px;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+  .uhku-photo-card {
+    flex: 0 0 300px;
+    height: 340px;
+    scroll-snap-align: center;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .uhku-photo-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+  }
+  .uhku-photo-label {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: zoom-in;
+  }
+  .uhku-photo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .uhku-event-footer-note {
+    background: #f8fafc;
+    border-left: 4px solid #3b82f6;
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 16px;
+  }
+
+  .uhku-lb-toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .uhku-lb-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(15, 23, 42, 0.92);
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .uhku-lb-toggle:checked + .uhku-lb-modal {
+    display: flex;
+  }
+  .uhku-lb-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    cursor: zoom-out;
+  }
+  .uhku-lb-modal img {
+    max-width: 92vw;
+    max-height: 88vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  }
+  .uhku-lb-close {
+    position: fixed;
+    top: 18px;
+    right: 22px;
+    width: 42px;
+    height: 42px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    font-size: 26px;
+    line-height: 42px;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+  }
+</style>
+
+  <!-- 1. Nikolausfest (6. Dezember 2026) -->
+  <article id="nikolausfest" class="uhku-event-card">
+    <img src="assets/nikolausfest/photo_2026-12-14_16-05-48.jpg" alt="Nikolausfest – Gruppenfoto im Saal" class="uhku-event-cover">
+
+    <div class="uhku-event-body">
+      <div class="uhku-event-badge">Rückblick</div>
+      <h2 class="uhku-event-title">🎅✨ Nikolausfest: Schöne Momente gemeinsam</h2>
+
+      <div class="uhku-event-meta">
+        <div><strong>📅 Datum:</strong> 6. Dezember 2026</div>
+        <div><strong>📍 Ort:</strong> Kassel</div>
       </div>
-      
-      <h2 style="font-size: 24px; font-weight: 700; color: #1a202c; margin: 0 0 12px; line-height: 1.3;">
-        🌍✨ "Zweites Leben für Dinge": Wie es war!
-      </h2>
-      
-      <div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; color: #4a5568; margin-bottom: 20px; border-bottom: 1px solid #edf2f7; padding-bottom: 16px;">
+
+      <p class="uhku-event-text">
+        <strong>Herzlichen Dank an alle, die am 6. Dezember unser Nikolausfest zu einem so wunderschönen Erlebnis gemacht haben! 🎅✨</strong>
+      </p>
+
+      <p class="uhku-event-text" style="margin-bottom: 20px;">
+        Danke für die schönen Emotionen, die Freude und die unvergesslichen Momente. Wir teilen mit euch einige Fotos, damit ihr dieses besondere Fest noch einmal genießen und in schönen Erinnerungen schwelgen könnt! ❤️
+      </p>
+
+      <div class="uhku-gallery-wrap">
+        <h3 class="uhku-gallery-heading">Eindrücke vom Nikolausfest 📸</h3>
+
+        <div class="uhku-gallery-strip">
+          <div class="uhku-photo-card">
+            <label for="lb-nik-1" class="uhku-photo-label">
+              <img src="assets/nikolausfest/photo_2026-12-14_16-05-48.jpg" alt="Gemeinsames Gruppenfoto zum Nikolausfest" class="uhku-photo-img">
+            </label>
+          </div>
+          <div class="uhku-photo-card">
+            <label for="lb-nik-2" class="uhku-photo-label">
+              <img src="assets/nikolausfest/photo_2026-12-14_16-06-03.jpg" alt="Gäste und Kinder im Saal" class="uhku-photo-img">
+            </label>
+          </div>
+          <div class="uhku-photo-card">
+            <label for="lb-nik-3" class="uhku-photo-label">
+              <img src="assets/nikolausfest/photo_2026-12-14_16-06-09.jpg" alt="Weihnachtlich dekorierte Bühne mit Moderatoren" class="uhku-photo-img">
+            </label>
+          </div>
+          <div class="uhku-photo-card">
+            <label for="lb-nik-4" class="uhku-photo-label">
+              <img src="assets/nikolausfest/photo_2026-12-14_16-06-14.jpg" alt="Gesangsauftritt auf der Bühne" class="uhku-photo-img">
+            </label>
+          </div>
+          <div class="uhku-photo-card">
+            <label for="lb-nik-5" class="uhku-photo-label">
+              <img src="assets/nikolausfest/photo_2026-12-14_16-06-18.jpg" alt="Kinder mit Weihnachtsmützen beim Auftritt" class="uhku-photo-img">
+            </label>
+          </div>
+          <div class="uhku-photo-card">
+            <label for="lb-nik-6" class="uhku-photo-label">
+              <img src="assets/nikolausfest/photo_2026-12-14_16-06-22.jpg" alt="Kinder in traditionellen Kostümen" class="uhku-photo-img">
+            </label>
+          </div>
+        </div>
+
+        <input type="checkbox" id="lb-nik-1" class="uhku-lb-toggle">
+        <div class="uhku-lb-modal">
+          <label for="lb-nik-1" class="uhku-lb-close" title="Schließen">×</label>
+          <label for="lb-nik-1" class="uhku-lb-stage"><img src="assets/nikolausfest/photo_2026-12-14_16-05-48.jpg" alt="Gemeinsames Gruppenfoto zum Nikolausfest"></label>
+        </div>
+
+        <input type="checkbox" id="lb-nik-2" class="uhku-lb-toggle">
+        <div class="uhku-lb-modal">
+          <label for="lb-nik-2" class="uhku-lb-close" title="Schließen">×</label>
+          <label for="lb-nik-2" class="uhku-lb-stage"><img src="assets/nikolausfest/photo_2026-12-14_16-06-03.jpg" alt="Gäste und Kinder im Saal"></label>
+        </div>
+
+        <input type="checkbox" id="lb-nik-3" class="uhku-lb-toggle">
+        <div class="uhku-lb-modal">
+          <label for="lb-nik-3" class="uhku-lb-close" title="Schließen">×</label>
+          <label for="lb-nik-3" class="uhku-lb-stage"><img src="assets/nikolausfest/photo_2026-12-14_16-06-09.jpg" alt="Weihnachtlich dekorierte Bühne mit Moderatoren"></label>
+        </div>
+
+        <input type="checkbox" id="lb-nik-4" class="uhku-lb-toggle">
+        <div class="uhku-lb-modal">
+          <label for="lb-nik-4" class="uhku-lb-close" title="Schließen">×</label>
+          <label for="lb-nik-4" class="uhku-lb-stage"><img src="assets/nikolausfest/photo_2026-12-14_16-06-14.jpg" alt="Gesangsauftritt auf der Bühne"></label>
+        </div>
+
+        <input type="checkbox" id="lb-nik-5" class="uhku-lb-toggle">
+        <div class="uhku-lb-modal">
+          <label for="lb-nik-5" class="uhku-lb-close" title="Schließen">×</label>
+          <label for="lb-nik-5" class="uhku-lb-stage"><img src="assets/nikolausfest/photo_2026-12-14_16-06-18.jpg" alt="Kinder mit Weihnachtsmützen beim Auftritt"></label>
+        </div>
+
+        <input type="checkbox" id="lb-nik-6" class="uhku-lb-toggle">
+        <div class="uhku-lb-modal">
+          <label for="lb-nik-6" class="uhku-lb-close" title="Schließen">×</label>
+          <label for="lb-nik-6" class="uhku-lb-stage"><img src="assets/nikolausfest/photo_2026-12-14_16-06-22.jpg" alt="Kinder in traditionellen Kostümen"></label>
+        </div>
+      </div>
+
+    </div>
+  </article>
+
+  <!-- 2. Zweites Leben für Dinge (18. Oktober 2026) -->
+  <article id="zweites-leben" class="uhku-event-card">
+    <img src="assets/zweites-leben-fuer-dinge-website-16x9.png" alt="Zweites Leben für Dinge – Rückblick" class="uhku-event-cover">
+
+    <div class="uhku-event-body">
+      <div class="uhku-event-badge">Abgeschlossenes Projekt</div>
+      <h2 class="uhku-event-title">🌍✨ "Zweites Leben für Dinge": Wie es war!</h2>
+
+      <div class="uhku-event-meta">
         <div><strong>📅 Datum:</strong> 18. Oktober 2026</div>
         <div><strong>📍 Ort:</strong> Opernplatz, Kassel</div>
       </div>
 
-      <p style="font-size: 15px; line-height: 1.6; color: #2d3748; margin-bottom: 14px;">
+      <p class="uhku-event-text">
         Am 18. Oktober 2026 hat der Verein <strong>Ukrainisches Haus Kassel und Umgebung e.V.</strong> im Rahmen der Initiative <em>Kassel engagiert!</em> auf dem Opernplatz in Kassel das Projekt „Zweites Leben für Dinge“ erfolgreich umgesetzt.
       </p>
 
-      <p style="font-size: 15px; line-height: 1.6; color: #2d3748; margin-bottom: 14px;">
+      <p class="uhku-event-text">
         Anstatt alte Dinge wegzuwerfen oder wertvolle Naturressourcen für deren Recycling zu verbrauchen, haben wir gelernt, ihnen durch Upcycling und Kreativität ein neues Leben zu schenken!
       </p>
 
-      <p style="font-size: 15px; line-height: 1.6; color: #2d3748; margin-bottom: 14px;">
+      <p class="uhku-event-text">
         Das reduziert nicht nur den Müll und spart den Kauf neuer Materialien, sondern bietet auch eine wunderbare Gelegenheit, Kreativität zu entfalten und das Gemeinschaftsgefühl zu stärken.
       </p>
 
-      <p style="font-size: 15px; font-weight: 600; color: #15803d; margin-bottom: 20px;">
+      <p class="uhku-event-text" style="font-weight: 600; color: #15803d; margin-bottom: 20px;">
         Wischt durch die Galerie, um zu sehen, wie viel Schönheiten wir gemeinsam geschaffen haben! 📸👉
       </p>
 
-  <!-- Photo Gallery -->
-  <div style="margin: 40px 0;">
-    <h3 style="font-size: 20px; font-weight: 700; color: #1a202c; margin-bottom: 20px; text-align: center;">Eindrücke vom Projekttag 📸</h3>
-    
-    <div style="display: flex; gap: 10px; overflow-x: auto; padding: 16px 4px 24px 4px; scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch;">
-      
-      <div style="flex: 0 0 300px; height: 340px; scroll-snap-align: center; border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(0,0,0,0.06); transition: transform 0.3s ease;" onmouseenter="this.style.transform='translateY(-4px)'" onmouseleave="this.style.transform='none'">
-        <img src="assets/zweites-leben-fuer-dinge/858893615_18164970691441861_4285187772451830892_n.jpg" alt="Teilnehmerin mit Bastelarbeit" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      <div class="uhku-gallery-wrap">
+        <h3 class="uhku-gallery-heading">Eindrücke vom Projekttag 📸</h3>
+
+        <div class="uhku-gallery-strip">
+          <div class="uhku-photo-card">
+            <label for="lb-zl-1" class="uhku-photo-label">
+              <img src="assets/zweites-leben-fuer-dinge/858893615_18164970691441861_4285187772451830892_n.jpg" alt="Teilnehmerin mit Bastelarbeit" class="uhku-photo-img">
+            </label>
+          </div>
+          <div class="uhku-photo-card">
+            <label for="lb-zl-2" class="uhku-photo-label">
+              <img src="assets/zweites-leben-fuer-dinge/858971359_18164970601441861_5463669445841235382_n.jpg" alt="Kind mit Korb" class="uhku-photo-img">
+            </label>
+          </div>
+          <div class="uhku-photo-card">
+            <label for="lb-zl-3" class="uhku-photo-label">
+              <img src="assets/zweites-leben-fuer-dinge/858981308_18164970766441861_8945763625268315097_n.jpg" alt="Präsentation" class="uhku-photo-img">
+            </label>
+          </div>
+          <div class="uhku-photo-card">
+            <label for="lb-zl-4" class="uhku-photo-label">
+              <img src="assets/zweites-leben-fuer-dinge/859025737_18164970541441861_6418807099403160240_n.jpg" alt="Kind mit Kunsthandwerk" class="uhku-photo-img">
+            </label>
+          </div>
+          <div class="uhku-photo-card">
+            <label for="lb-zl-5" class="uhku-photo-label">
+              <img src="assets/zweites-leben-fuer-dinge/859052282_18164970724441861_7240769186693240529_n.jpg" alt="Workshops" class="uhku-photo-img">
+            </label>
+          </div>
+          <div class="uhku-photo-card">
+            <label for="lb-zl-6" class="uhku-photo-label">
+              <img src="assets/zweites-leben-fuer-dinge/859070362_18164970631441861_5923358508587709420_n.jpg" alt="Kreative Arbeit" class="uhku-photo-img">
+            </label>
+          </div>
+          <div class="uhku-photo-card">
+            <label for="lb-zl-7" class="uhku-photo-label">
+              <img src="assets/zweites-leben-fuer-dinge/859669600_18164970664441861_5610234438228607149_n.jpg" alt="Näharbeiten" class="uhku-photo-img">
+            </label>
+          </div>
+          <div class="uhku-photo-card">
+            <label for="lb-zl-8" class="uhku-photo-label">
+              <img src="assets/zweites-leben-fuer-dinge/856953943_18164970592441861_3914988625055441955_n.jpg" alt="Bastelarbeit" class="uhku-photo-img">
+            </label>
+          </div>
+          <div class="uhku-photo-card">
+            <label for="lb-zl-9" class="uhku-photo-label">
+              <img src="assets/zweites-leben-fuer-dinge/858799200_18164970700441861_6498434811931090628_n.jpg" alt="Upcycling" class="uhku-photo-img">
+            </label>
+          </div>
+          <div class="uhku-photo-card">
+            <label for="lb-zl-10" class="uhku-photo-label">
+              <img src="assets/zweites-leben-fuer-dinge/858840295_18164970550441861_7972169978051172208_n.jpg" alt="Ergebnis" class="uhku-photo-img">
+            </label>
+          </div>
+        </div>
+
+        <input type="checkbox" id="lb-zl-1" class="uhku-lb-toggle">
+        <div class="uhku-lb-modal">
+          <label for="lb-zl-1" class="uhku-lb-close" title="Schließen">×</label>
+          <label for="lb-zl-1" class="uhku-lb-stage"><img src="assets/zweites-leben-fuer-dinge/858893615_18164970691441861_4285187772451830892_n.jpg" alt="Teilnehmerin mit Bastelarbeit"></label>
+        </div>
+
+        <input type="checkbox" id="lb-zl-2" class="uhku-lb-toggle">
+        <div class="uhku-lb-modal">
+          <label for="lb-zl-2" class="uhku-lb-close" title="Schließen">×</label>
+          <label for="lb-zl-2" class="uhku-lb-stage"><img src="assets/zweites-leben-fuer-dinge/858971359_18164970601441861_5463669445841235382_n.jpg" alt="Kind mit Korb"></label>
+        </div>
+
+        <input type="checkbox" id="lb-zl-3" class="uhku-lb-toggle">
+        <div class="uhku-lb-modal">
+          <label for="lb-zl-3" class="uhku-lb-close" title="Schließen">×</label>
+          <label for="lb-zl-3" class="uhku-lb-stage"><img src="assets/zweites-leben-fuer-dinge/858981308_18164970766441861_8945763625268315097_n.jpg" alt="Präsentation"></label>
+        </div>
+
+        <input type="checkbox" id="lb-zl-4" class="uhku-lb-toggle">
+        <div class="uhku-lb-modal">
+          <label for="lb-zl-4" class="uhku-lb-close" title="Schließen">×</label>
+          <label for="lb-zl-4" class="uhku-lb-stage"><img src="assets/zweites-leben-fuer-dinge/859025737_18164970541441861_6418807099403160240_n.jpg" alt="Kind mit Kunsthandwerk"></label>
+        </div>
+
+        <input type="checkbox" id="lb-zl-5" class="uhku-lb-toggle">
+        <div class="uhku-lb-modal">
+          <label for="lb-zl-5" class="uhku-lb-close" title="Schließen">×</label>
+          <label for="lb-zl-5" class="uhku-lb-stage"><img src="assets/zweites-leben-fuer-dinge/859052282_18164970724441861_7240769186693240529_n.jpg" alt="Workshops"></label>
+        </div>
+
+        <input type="checkbox" id="lb-zl-6" class="uhku-lb-toggle">
+        <div class="uhku-lb-modal">
+          <label for="lb-zl-6" class="uhku-lb-close" title="Schließen">×</label>
+          <label for="lb-zl-6" class="uhku-lb-stage"><img src="assets/zweites-leben-fuer-dinge/859070362_18164970631441861_5923358508587709420_n.jpg" alt="Kreative Arbeit"></label>
+        </div>
+
+        <input type="checkbox" id="lb-zl-7" class="uhku-lb-toggle">
+        <div class="uhku-lb-modal">
+          <label for="lb-zl-7" class="uhku-lb-close" title="Schließen">×</label>
+          <label for="lb-zl-7" class="uhku-lb-stage"><img src="assets/zweites-leben-fuer-dinge/859669600_18164970664441861_5610234438228607149_n.jpg" alt="Näharbeiten"></label>
+        </div>
+
+        <input type="checkbox" id="lb-zl-8" class="uhku-lb-toggle">
+        <div class="uhku-lb-modal">
+          <label for="lb-zl-8" class="uhku-lb-close" title="Schließen">×</label>
+          <label for="lb-zl-8" class="uhku-lb-stage"><img src="assets/zweites-leben-fuer-dinge/856953943_18164970592441861_3914988625055441955_n.jpg" alt="Bastelarbeit"></label>
+        </div>
+
+        <input type="checkbox" id="lb-zl-9" class="uhku-lb-toggle">
+        <div class="uhku-lb-modal">
+          <label for="lb-zl-9" class="uhku-lb-close" title="Schließen">×</label>
+          <label for="lb-zl-9" class="uhku-lb-stage"><img src="assets/zweites-leben-fuer-dinge/858799200_18164970700441861_6498434811931090628_n.jpg" alt="Upcycling"></label>
+        </div>
+
+        <input type="checkbox" id="lb-zl-10" class="uhku-lb-toggle">
+        <div class="uhku-lb-modal">
+          <label for="lb-zl-10" class="uhku-lb-close" title="Schließen">×</label>
+          <label for="lb-zl-10" class="uhku-lb-stage"><img src="assets/zweites-leben-fuer-dinge/858840295_18164970550441861_7972169978051172208_n.jpg" alt="Ergebnis"></label>
+        </div>
       </div>
 
-      <div style="flex: 0 0 300px; height: 340px; scroll-snap-align: center; border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(0,0,0,0.06); transition: transform 0.3s ease;" onmouseenter="this.style.transform='translateY(-4px)'" onmouseleave="this.style.transform='none'">
-        <img src="assets/zweites-leben-fuer-dinge/858971359_18164970601441861_5463669445841235382_n.jpg" alt="Kind mit Korb" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-      </div>
-
-      <div style="flex: 0 0 300px; height: 340px; scroll-snap-align: center; border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(0,0,0,0.06); transition: transform 0.3s ease;" onmouseenter="this.style.transform='translateY(-4px)'" onmouseleave="this.style.transform='none'">
-        <img src="assets/zweites-leben-fuer-dinge/858981308_18164970766441861_8945763625268315097_n.jpg" alt="Präsentation" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-      </div>
-
-      <div style="flex: 0 0 300px; height: 340px; scroll-snap-align: center; border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(0,0,0,0.06); transition: transform 0.3s ease;" onmouseenter="this.style.transform='translateY(-4px)'" onmouseleave="this.style.transform='none'">
-        <img src="assets/zweites-leben-fuer-dinge/859025737_18164970541441861_6418807099403160240_n.jpg" alt="Kind mit Kunsthandwerk" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-      </div>
-
-      <div style="flex: 0 0 300px; height: 340px; scroll-snap-align: center; border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(0,0,0,0.06); transition: transform 0.3s ease;" onmouseenter="this.style.transform='translateY(-4px)'" onmouseleave="this.style.transform='none'">
-        <img src="assets/zweites-leben-fuer-dinge/859052282_18164970724441861_7240769186693240529_n.jpg" alt="Workshops" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-      </div>
-
-      <div style="flex: 0 0 300px; height: 340px; scroll-snap-align: center; border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(0,0,0,0.06); transition: transform 0.3s ease;" onmouseenter="this.style.transform='translateY(-4px)'" onmouseleave="this.style.transform='none'">
-        <img src="assets/zweites-leben-fuer-dinge/859070362_18164970631441861_5923358508587709420_n.jpg" alt="Kreative Arbeit" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-      </div>
-
-      <div style="flex: 0 0 300px; height: 340px; scroll-snap-align: center; border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(0,0,0,0.06); transition: transform 0.3s ease;" onmouseenter="this.style.transform='translateY(-4px)'" onmouseleave="this.style.transform='none'">
-        <img src="assets/zweites-leben-fuer-dinge/859669600_18164970664441861_5610234438228607149_n.jpg" alt="Näharbeiten" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-      </div>
-
-      <div style="flex: 0 0 300px; height: 340px; scroll-snap-align: center; border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(0,0,0,0.06); transition: transform 0.3s ease;" onmouseenter="this.style.transform='translateY(-4px)'" onmouseleave="this.style.transform='none'">
-        <img src="assets/zweites-leben-fuer-dinge/856953943_18164970592441861_3914988625055441955_n.jpg" alt="Bastelarbeit" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-      </div>
-
-      <div style="flex: 0 0 300px; height: 340px; scroll-snap-align: center; border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(0,0,0,0.06); transition: transform 0.3s ease;" onmouseenter="this.style.transform='translateY(-4px)'" onmouseleave="this.style.transform='none'">
-        <img src="assets/zweites-leben-fuer-dinge/858799200_18164970700441861_6498434811931090628_n.jpg" alt="Upcycling" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-      </div>
-
-      <div style="flex: 0 0 300px; height: 340px; scroll-snap-align: center; border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(0,0,0,0.06); transition: transform 0.3s ease;" onmouseenter="this.style.transform='translateY(-4px)'" onmouseleave="this.style.transform='none'">
-        <img src="assets/zweites-leben-fuer-dinge/858840295_18164970550441861_7972169978051172208_n.jpg" alt="Ergebnis" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-      </div>
-    </div>
-  </div>
-
-      <div style="background: #f8fafc; border-left: 4px solid #3b82f6; padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 13px; color: #64748b; margin-top: 16px;">
+      <div class="uhku-event-footer-note">
         Das Projekt wurde im Rahmen des Programms <strong>„Kassel engagiert! – Förderung bürgerschaftlichen Engagements“</strong> durchgeführt.<br>
         <strong>Veranstalter:</strong> Ukrainisches Haus Kassel und Umgebung e.V.
       </div>
